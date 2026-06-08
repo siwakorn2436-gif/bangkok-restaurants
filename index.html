@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Restaurants in Bangkok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F8F5F0;--paper:#FFFDF9;--brown:#2C1A0E;--brown2:#5C3A1E;
+  --orange:#E8832A;--orange2:#F4A020;
+  --sh:0 4px 24px rgba(44,26,14,.08);--sh2:0 8px 40px rgba(44,26,14,.15);--r:16px;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--brown);background:var(--cream);padding-bottom:5rem}
+a{text-decoration:none;color:inherit}
+.hero{background:var(--brown);padding:2.75rem 1.5rem 5.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(232,131,42,.2),transparent 60%),
+              radial-gradient(ellipse at 70% 50%,rgba(196,160,40,.13),transparent 60%);pointer-events:none}
+.eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--orange2);background:rgba(244,160,32,.12);border:1px solid rgba(244,160,32,.25);
+  border-radius:99px;padding:5px 16px;margin-bottom:1rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,2.9rem);font-weight:700;
+  color:#FFF8F0;line-height:1.15;margin-bottom:.85rem}
+.hero h1 span{color:var(--orange2)}
+.hero-sub{font-size:14px;font-weight:300;color:rgba(255,248,240,.6);max-width:460px;margin:0 auto;line-height:1.75}
+.stats{display:flex;justify-content:center;gap:2rem;margin-top:1.75rem;flex-wrap:wrap}
+.stn{display:block;font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--orange2)}
+.stl{display:block;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,248,240,.4);margin-top:2px}
+.std{width:1px;background:rgba(255,248,240,.15);align-self:stretch}
+.wrap{max-width:780px;margin:-2.5rem auto 0;padding:0 1.25rem;position:relative;z-index:1}
+.fbar{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);
+  border:1px solid rgba(44,26,14,.06);padding:.75rem 1rem;
+  display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:2rem}
+.fbtn{display:inline-block;padding:7px 16px;border-radius:99px;border:1px solid rgba(44,26,14,.18);
+  font-size:12px;font-weight:500;cursor:pointer;background:#fff;color:#5C3A1E;
+  transition:all .18s}
+.fbtn:hover{border-color:var(--orange);color:var(--orange)}
+.fbtn.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+.sec{margin-bottom:2.5rem}
+.sec-lbl{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:.4rem}
+.sec-ttl{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;color:var(--brown);margin-bottom:1.1rem}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+@media(max-width:620px){.top3{grid-template-columns:1fr}}
+.tcard{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);
+  padding:1.5rem 1.15rem 1.2rem;border:1px solid rgba(44,26,14,.06);
+  transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;
+  gap:.4rem;position:relative;cursor:default}
+.tcard:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.tcard.gold{background:linear-gradient(148deg,#FFF8EE,#FFFDF9);border-color:rgba(196,160,40,.2)}
+.tbadge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--orange);color:#fff;font-size:10px;font-weight:500;
+  padding:3px 14px;border-radius:99px;white-space:nowrap;letter-spacing:.06em}
+.tmedal{font-size:1.55rem;line-height:1}
+.trank{font-size:10px;color:#b0a090;letter-spacing:.04em}
+.tname{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--brown);line-height:1.3;margin-top:.1rem}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;
+  padding:3px 10px;border-radius:99px;white-space:nowrap;margin-top:.2rem;cursor:pointer}
+.chip.sm{font-size:10px;padding:2px 8px}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.tmeta{display:flex;align-items:center;gap:.6rem;margin-top:.4rem;flex-wrap:wrap}
+.trating{font-size:13px;font-weight:500;color:var(--orange)}
+.tprice{font-size:12px;color:#888;background:#f5f0ea;padding:2px 8px;border-radius:99px}
+.ttravel{font-size:12px;color:#888}
+.treviews{font-size:11px;color:#aaa}
+.sgf{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;margin-top:.2rem}
+.sgf-yes{background:#E6F4EC;color:#1A6636}
+.sgf-no{background:#F3EAF8;color:#5C1A82}
+.sbg{height:5px;background:rgba(44,26,14,.07);border-radius:99px;overflow:hidden;margin-top:.2rem}
+.sfill{height:100%;border-radius:99px}
+.list-box{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);
+  border:1px solid rgba(44,26,14,.06);overflow:hidden}
+.lrow{display:flex;align-items:center;gap:1rem;padding:.85rem 1.2rem;
+  border-bottom:1px solid rgba(44,26,14,.05);transition:background .15s}
+.lrow:last-child{border-bottom:none}
+.lrow:hover{background:rgba(248,245,240,.8)}
+.lrow-hi{background:rgba(244,160,32,.04)}
+.lrank{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:#C8B8A8;min-width:28px;text-align:center}
+.lrank-hi{font-size:1.2rem;color:var(--brown)}
+.linfo{flex:1;min-width:0}
+.lname{font-size:13px;font-weight:500;color:var(--brown);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.lmeta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.lft{font-size:10px;color:#999;background:#f5f0ea;padding:2px 7px;border-radius:99px}
+.lscol{text-align:right;min-width:90px;flex-shrink:0}
+.lrating{font-size:13px;font-weight:600;color:var(--orange)}
+.lreviews{font-size:10px;color:#aaa;margin-bottom:3px}
+.lbbg{height:3px;background:rgba(44,26,14,.08);border-radius:99px;overflow:hidden}
+.lbfill{height:100%;background:linear-gradient(90deg,var(--orange2),var(--orange));border-radius:99px}
+.ov-card{background:var(--brown);border-radius:var(--r);padding:1.6rem 1.5rem;
+  position:relative;overflow:hidden;margin-bottom:1rem}
+.ov-card::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(232,131,42,.15),transparent 70%);pointer-events:none}
+.ov-lbl{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--orange2);margin-bottom:.5rem}
+.ov-body{font-size:13px;font-weight:300;line-height:1.85;color:rgba(255,248,240,.72)}
+.apills{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.apill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;
+  padding:4px 11px;border-radius:99px;cursor:pointer;transition:opacity .15s}
+.apill:hover{opacity:.8}
+.apill small{opacity:.65;font-size:10px}
+.icard{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);
+  border:1px solid rgba(44,26,14,.06);padding:1.25rem 1.2rem;margin-bottom:.75rem}
+.ihead{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.75rem}
+.imedal{font-size:1.4rem;line-height:1;flex-shrink:0;margin-top:2px}
+.iname{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--brown);margin-bottom:.3rem}
+.iscore{font-size:1.4rem;font-weight:700;color:var(--orange);margin-left:auto;flex-shrink:0}
+.ireason{font-size:13px;font-weight:300;line-height:1.8;color:var(--brown2)}
+.src-card{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);
+  border:1px solid rgba(44,26,14,.06);padding:1.2rem 1.4rem;
+  display:flex;align-items:flex-start;gap:.9rem}
+.src-icon{font-size:1.5rem;flex-shrink:0}
+.src-lbl{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#999;margin-bottom:.25rem}
+.src-val{font-size:13px;color:var(--brown2);margin-top:.3rem;line-height:1.6}
+.empty{text-align:center;padding:3rem 1rem;color:#999;font-size:14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero{animation:fadeUp .45s ease both}
+.fbar{animation:fadeUp .45s .05s ease both}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">🍽 Bangkok Dining Guide 2026</div>
+  <h1>Top Restaurants<br>in <span>Bangkok</span></h1>
+  <p class="hero-sub">Ranked from verified review data across Bangkok's top 5 dining areas. Click any area to filter.</p>
+  <div class="stats">
+    <div><span class="stn" id="stat-total">92</span><span class="stl">Restaurants</span></div>
+    <div class="std"></div>
+    <div><span class="stn" id="stat-rating">★ 4.61</span><span class="stl">Avg Rating</span></div>
+    <div class="std"></div>
+    <div><span class="stn">5</span><span class="stl">Areas</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="fbar" id="filter-bar"></div>
+  <div id="app"></div>
+</div>
+
+<script>
+const ALL = [{"name": "Kopihub Prime", "area": "Ari", "foodType": "Chinese", "rating": 4.8, "reviewCount": 3431, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "33 Soi Ari 2, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=9216055142602911857", "notes": "Dim sum and Chinese cuisine with communal sharing style; excellent for groups of all sizes."}, {"name": "Paknang", "area": "Ari", "foodType": "Thai", "rating": 4.8, "reviewCount": 1341, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "2/23 Phahon Yothin 7, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=295910812298681421", "notes": "Thai comfort food with communal sharing dishes; popular and reliable for group meals in Ari."}, {"name": "SOSINESSO", "area": "Ari", "foodType": "Korean", "rating": 4.8, "reviewCount": 1098, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Phahon Yothin 7, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6649161518838563927", "notes": "Korean restaurant with shareable dishes and BBQ options; great group dining atmosphere."}, {"name": "Thungchiangmai Bangkok", "area": "Ari", "foodType": "Thai", "rating": 4.8, "reviewCount": 727, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Phahon Yothin 7, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16432315053120158778", "notes": "Northern Thai cuisine in a cozy setting; home-style dishes perfect for group sharing."}, {"name": "Semolina Fresh Pasta", "area": "Ari", "foodType": "Italian", "rating": 4.7, "reviewCount": 1791, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "1253 Phahonyothin Rd, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6866603430692210742", "notes": "Fresh pasta and wine bar with a relaxed Italian atmosphere; suitable for group dinners."}, {"name": "Lucky's Hungry", "area": "Ari", "foodType": "Western / Fusion", "rating": 4.7, "reviewCount": 1523, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Phahon Yothin 7, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=3966340018817936916", "notes": "Popular fusion restaurant with a casual vibe; good for informal group gatherings in Ari."}, {"name": "Kenny's BKK", "area": "Ari", "foodType": "Western / Fusion", "rating": 4.7, "reviewCount": 1240, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "12/5 Phahonyothin Rd, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=7882731456559702992", "notes": "Casual restaurant with consistent quality; reliable choice for group lunches and dinners."}, {"name": "Sousaku", "area": "Ari", "foodType": "Japanese", "rating": 4.6, "reviewCount": 1120, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "39/1 Soi Phahon Yothin 7, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=10962171384506493390", "notes": "Japanese izakaya with small sharing plates; fun and social atmosphere for groups."}, {"name": "Cantina Italian Kitchen", "area": "Ari", "foodType": "Italian", "rating": 4.6, "reviewCount": 796, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "Ari, Phahonyothin Alley, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15332943008039788478", "notes": "Casual Italian kitchen with comfortable seating; suitable for medium-size group dinners."}, {"name": "Lay Lao", "area": "Ari", "foodType": "Thai", "rating": 4.5, "reviewCount": 2459, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "65 Phahon Yothin 7, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=13711167254949414544", "notes": "Classic Thai restaurant with large portions; very popular group lunch spot in Ari."}, {"name": "Seiniku-Ten", "area": "Ari", "foodType": "BBQ", "rating": 4.5, "reviewCount": 1514, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "40 Chua Chit Alley, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=8476849894048456505", "notes": "Yakiniku BBQ with grill-your-own style; quintessential group dining format."}, {"name": "Fishmonger Ari", "area": "Ari", "foodType": "Western / Fusion", "rating": 4.4, "reviewCount": 1022, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "10/6 Ari 4 Alley, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=9149385928206409298", "notes": "Fresh seafood-focused casual restaurant; good for group dining with large sharing platters."}, {"name": "Tazu", "area": "Ari", "foodType": "Japanese", "rating": 4.4, "reviewCount": 475, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Soi Ari 1, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=1793179099440570074", "notes": "Shabu-shabu restaurant with social dining format; works well for groups of up to 10."}, {"name": "PERB", "area": "Ari", "foodType": "Thai", "rating": 4.4, "reviewCount": 314, "priceRange": "฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Phahon Yothin 7, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6649161518838563927", "notes": "Traditional Thai restaurant with communal dishes; affordable and comfortable for groups."}, {"name": "Ongtong Khaosoi", "area": "Ari", "foodType": "Thai", "rating": 4.3, "reviewCount": 1859, "priceRange": "฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "31 Phahonyothin Soi 7, Phaya Thai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16432315053120158778", "notes": "Northern Thai khaosoi institution; communal dining style, great for groups who love bold flavors."}, {"name": "Kub Kao Kub Pla Ari", "area": "Ari", "foodType": "Thai Seafood", "rating": 4.2, "reviewCount": 668, "priceRange": "฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "La Villa, Phahonyothin Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=14841255223051017747", "notes": "Thai seafood restaurant in La Villa; communal dishes ideal for group seafood dining."}, {"name": "Indique", "area": "Asok", "foodType": "Indian", "rating": 4.9, "reviewCount": 4051, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "54 Sukhumvit Rd, Khlong Toei Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=17483843976262983675", "notes": "Top-rated Indian in Bangkok; spacious seating, ideal for large group gatherings."}, {"name": "Sushi Juban", "area": "Asok", "foodType": "Japanese", "rating": 4.9, "reviewCount": 2858, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "120 Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=8476849894048456505", "notes": "High-quality sushi with private room options; excellent for special group occasions."}, {"name": "Gigi Eatery", "area": "Asok", "foodType": "Western / Fusion", "rating": 4.8, "reviewCount": 3353, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "28 Soi Sukhumvit 19, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=3966340018817936916", "notes": "Trendy fusion restaurant near Terminal 21; popular for group dining with advance booking."}, {"name": "Bangkok Heightz Rooftop", "area": "Asok", "foodType": "Western / Fusion", "rating": 4.8, "reviewCount": 2899, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "413 Floor 39, The Continent Hotel, Sukhumvit Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=17213417022055717828", "notes": "Rooftop bar & grill on the 39th floor; stunning city views, perfect for group celebrations."}, {"name": "Khao Piyo Bangkok", "area": "Asok", "foodType": "Indian", "rating": 4.8, "reviewCount": 1122, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "150/1 Sukhumvit Alley 22, Khlong Toei, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16414853235190021024", "notes": "Casual Indian multi-cuisine with generous portions; good value for group meals."}, {"name": "PEPE Bangkok", "area": "Asok", "foodType": "Western / Fusion", "rating": 4.8, "reviewCount": 904, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "173/3 Soi Sukhumvit 16, Khlong Toei, Bangkok", "sourceUrl": "https://maps.google.com/?cid=1793179099440570074", "notes": "European-style bar and restaurant with a lively atmosphere, suitable for groups."}, {"name": "SWD Bangkok", "area": "Asok", "foodType": "Thai", "rating": 4.8, "reviewCount": 377, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "249 Sukhumvit 31, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=9149385928206409298", "notes": "Thai fusion fine dining with modern presentation; better for small intimate groups."}, {"name": "Sunrise Tacos", "area": "Asok", "foodType": "Western / Fusion", "rating": 4.7, "reviewCount": 5004, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "88 Soi Sukhumvit 19, Khlong Toei Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16432315053120158778", "notes": "Lively Mexican grill inside Terminal 21; shareable plates make it one of the best group options in Asok."}, {"name": "Indulge Restaurant & Cocktail Bar", "area": "Asok", "foodType": "Western / Fusion", "rating": 4.7, "reviewCount": 3693, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "403-407 Sukhumvit Rd, Khlong Toei Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6866603430692210742", "notes": "Upscale cocktail bar and restaurant; vibrant group atmosphere with advance booking recommended."}, {"name": "B. Elbasha", "area": "Asok", "foodType": "Middle Eastern", "rating": 4.7, "reviewCount": 2371, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "25/4 Soi Sukhumvit 16, Khlong Toei, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6649161518838563927", "notes": "Halal Lebanese and Turkish restaurant; generous family-style portions, excellent for diverse groups."}, {"name": "Nara Thai Cuisine", "area": "Asok", "foodType": "Thai", "rating": 4.7, "reviewCount": 1136, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Terminal 21, 88 Soi Sukhumvit 19, Khlong Toei Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=10962171384506493390", "notes": "Classic Thai restaurant in Terminal 21; spacious layout, consistently excellent for large groups."}, {"name": "Savoey", "area": "Asok", "foodType": "Thai Seafood", "rating": 4.6, "reviewCount": 3621, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "Terminal 21 5F, 88 Soi Sukhumvit 19, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15332943008039788478", "notes": "Well-known Thai seafood chain with large tables; reliable and popular for group dinners."}, {"name": "Ping's Shark Fin", "area": "Asok", "foodType": "Thai Seafood", "rating": 4.6, "reviewCount": 1595, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "137/3 Sukhumvit 21 Rd, North Klongtoey, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=13711167254949414544", "notes": "Specialty Thai fine dining known for shark fin; elegant setting for celebratory group occasions."}, {"name": "Baan Ying", "area": "Asok", "foodType": "Thai", "rating": 4.6, "reviewCount": 1315, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "88 Soi Sukhumvit 19, Terminal 21 5F, Bangkok", "sourceUrl": "https://maps.google.com/?cid=7882731456559702992", "notes": "Popular Thai home-style restaurant with warm atmosphere; very group-friendly, book ahead."}, {"name": "Madam Saranair", "area": "Asok", "foodType": "Thai", "rating": 4.5, "reviewCount": 2190, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "139/1 Soi Sukhumvit 21, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15404785335976262757", "notes": "Authentic Thai near Asoke BTS; traditional flavors with comfortable group seating."}, {"name": "Mo-Mo-Paradise", "area": "Asok", "foodType": "Japanese", "rating": 4.3, "reviewCount": 1222, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "4F Terminal 21, 88 Soi Sukhumvit 19, Bangkok", "sourceUrl": "https://maps.google.com/?cid=831029584062820391", "notes": "Japanese shabu buffet in Terminal 21; each guest has own pot, fun and suitable for groups."}, {"name": "Have a Zeed by Steak Lao", "area": "Asok", "foodType": "BBQ", "rating": 4.1, "reviewCount": 1964, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "4F, 88 Sukhumvit 19, Khlong Toei Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=8139199735839496240", "notes": "Steak and Laotian fusion with hearty portions; casual atmosphere perfect for group gatherings."}, {"name": "MK Restaurant", "area": "Asok", "foodType": "Japanese", "rating": 4.1, "reviewCount": 1050, "priceRange": "฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "4F Terminal 21, 88 Soi Sukhumvit 19, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6912393818894005637", "notes": "Iconic Thai suki chain with unlimited ingredients; perfect for groups of all sizes and budgets."}, {"name": "KubKao KubPla", "area": "Asok", "foodType": "Thai Seafood", "rating": 4.1, "reviewCount": 672, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "5F Terminal 21, Asok Alley, Khlong Toei Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=14841255223051017747", "notes": "Thai seafood restaurant with communal dishes; great for group seafood feasts."}, {"name": "Venezia Italian Restaurant", "area": "Phrom Phong", "foodType": "Italian", "rating": 4.9, "reviewCount": 1593, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "Sukhumvit 33 Alley, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=17213417022055717828", "notes": "Authentic Italian fine dining; upscale setting great for special group occasions."}, {"name": "KURATHAI SHOKUDO", "area": "Phrom Phong", "foodType": "Buffet", "rating": 4.8, "reviewCount": 2027, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "15 M Tower Sukhumvit 35 Alley, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15783513763509030853", "notes": "Thai buffet concept; all-you-can-eat format makes it ideal for large groups."}, {"name": "Napha Emsphere", "area": "Phrom Phong", "foodType": "Thai", "rating": 4.8, "reviewCount": 1024, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "28 Siam Paragon Shopping Center, Room GM, Sukhumvit Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16414853235190021024", "notes": "Thai fine dining inside Emsphere; elegant space suitable for group celebrations."}, {"name": "The Laughing Tiger", "area": "Phrom Phong", "foodType": "Western / Fusion", "rating": 4.8, "reviewCount": 481, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Soi Methiniwet, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=3966340018817936916", "notes": "Creative restaurant with a lively atmosphere; comfortable for group casual dining."}, {"name": "Holy Belly", "area": "Phrom Phong", "foodType": "Italian", "rating": 4.8, "reviewCount": 308, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Emsphere GM Floor, Sukhumvit Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=9149385928206409298", "notes": "Grill and pasta restaurant with quality ingredients; suitable for group dining occasions."}, {"name": "CO LIMITED Emsphere", "area": "Phrom Phong", "foodType": "Thai", "rating": 4.7, "reviewCount": 2092, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "628 Room GM05, Sukhumvit Rd, Khlong Toei, Bangkok", "sourceUrl": "https://maps.google.com/?cid=1793179099440570074", "notes": "Casual Thai restaurant inside Emsphere mall; comfortable table seating for groups."}, {"name": "Dakshin Indian Restobar", "area": "Phrom Phong", "foodType": "Indian", "rating": 4.7, "reviewCount": 1464, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "12/3 Soi Sainamthip, Sukhumvit Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6649161518838563927", "notes": "South Indian cuisine with aromatic menu; great for adventurous groups exploring regional Indian food."}, {"name": "North Restaurant", "area": "Phrom Phong", "foodType": "Western / Fusion", "rating": 4.7, "reviewCount": 1262, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "8 Sukhumvit 33 Alley, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16432315053120158778", "notes": "International cuisine in a relaxed setting; accommodates groups comfortably."}, {"name": "Tibet Gate", "area": "Phrom Phong", "foodType": "Western / Fusion", "rating": 4.7, "reviewCount": 474, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "1/1 Sukhumvit 33 Alley, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6866603430692210742", "notes": "Tibetan restaurant with unique cuisine; adventurous choice for open-minded groups."}, {"name": "Kobe Tonteki", "area": "Phrom Phong", "foodType": "Japanese", "rating": 4.6, "reviewCount": 1930, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "595/3-4 Soi Sukhumvit 33/1, Bangkok", "sourceUrl": "https://maps.google.com/?cid=7882731456559702992", "notes": "Japanized pork steak specialty; casual atmosphere and ample seating for groups."}, {"name": "Victoria by Cocotte", "area": "Phrom Phong", "foodType": "Western / Fusion", "rating": 4.6, "reviewCount": 1031, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "The Waterfall Quartier, 637 Sukhumvit Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=10962171384506493390", "notes": "European bistro at EmQuartier with relaxed atmosphere; works well for group occasions."}, {"name": "Sri Trat Restaurant", "area": "Phrom Phong", "foodType": "Thai", "rating": 4.5, "reviewCount": 2546, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "90 Sukhumvit 33 Alley, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15404785335976262757", "notes": "Eastern Thai cuisine in a rustic setting; communal dishes make it great for groups."}, {"name": "Philippe", "area": "Phrom Phong", "foodType": "Western / Fusion", "rating": 4.5, "reviewCount": 507, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "20/15-17 Sukhumvit 39, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=831029584062820391", "notes": "French restaurant with elegant dining; suitable for groups seeking an upscale experience."}, {"name": "Mozza by Cocotte", "area": "Phrom Phong", "foodType": "Italian", "rating": 4.4, "reviewCount": 1982, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "693 Sukhumvit Rd, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=14841255223051017747", "notes": "Italian pizza and pasta at EmQuartier; casual popular spot that accommodates groups well."}, {"name": "AVRA", "area": "Phrom Phong", "foodType": "Western / Fusion", "rating": 4.4, "reviewCount": 1112, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "15 Sukhumvit 35 Alley, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=3733078877799631301", "notes": "Greek restaurant with Mediterranean sharing plates; naturally group-friendly format."}, {"name": "Imjai Thai Food", "area": "Phrom Phong", "foodType": "Thai", "rating": 4.4, "reviewCount": 864, "priceRange": "฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "593/5 Sukhumvit Rd, Soi 33-33/1, Bangkok", "sourceUrl": "https://maps.google.com/?cid=17213417022055717828", "notes": "Thai home-style cooking at affordable prices; very group-friendly with generous portions."}, {"name": "Im Chan", "area": "Phrom Phong", "foodType": "Thai", "rating": 4.1, "reviewCount": 2004, "priceRange": "฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "669 Sukhumvit 37 Alley, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15783513763509030853", "notes": "Casual Thai restaurant with large capacity; affordable and comfortable for large groups."}, {"name": "Baan Ice", "area": "Siam", "foodType": "Thai", "rating": 4.9, "reviewCount": 2887, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "991 Siam Paragon 4F, Rama I Rd, Pathum Wan, Bangkok", "sourceUrl": "https://maps.google.com/?cid=3733078877799631301", "notes": "Beloved Thai home-cooking institution; legendary among locals, superb for group gatherings."}, {"name": "Slim Pig x Fatt Chicken", "area": "Siam", "foodType": "BBQ", "rating": 4.9, "reviewCount": 1322, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Siam Paragon 4F, Rama I Rd, Pathum Wan, Bangkok", "sourceUrl": "https://maps.google.com/?cid=14944704962801835634", "notes": "Trendy BBQ fusion with sharing-style plates; lively group vibe inside Siam Paragon."}, {"name": "Nabezo Premium", "area": "Siam", "foodType": "Japanese", "rating": 4.9, "reviewCount": 460, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Siam Paragon G Floor, Rama I Rd, Pathum Wan, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16414853235190021024", "notes": "Premium all-you-can-eat shabu buffet; private tables available, ideal for groups."}, {"name": "SUSHI SEKI", "area": "Siam", "foodType": "Japanese", "rating": 4.8, "reviewCount": 2270, "priceRange": "฿฿", "groupFriendly": "No", "travelConvenience": 5, "address": "Siam Paragon 5F, Rama I Rd, Pathum Wan, Bangkok", "sourceUrl": "https://maps.google.com/?cid=8476849894048456505", "notes": "High-end sushi bar with counter-focused seating; not suited for large group dining."}, {"name": "KHAO-SO-i", "area": "Siam", "foodType": "Thai", "rating": 4.8, "reviewCount": 1742, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "G Floor, Siam Paragon, Rama I Rd, Pathum Wan, Bangkok", "sourceUrl": "https://maps.google.com/?cid=17483843976262983675", "notes": "Authentic Northern Thai khao soi specialty; suitable for small-to-medium group meals."}, {"name": "Maple Tree House", "area": "Siam", "foodType": "Korean", "rating": 4.8, "reviewCount": 949, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "991/1 Siam Paragon G Floor, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=3966340018817936916", "notes": "Korean BBQ inside Siam Paragon; quintessential group dining experience, highly recommended."}, {"name": "Song Fa Bak Kut Teh", "area": "Siam", "foodType": "Chinese", "rating": 4.8, "reviewCount": 768, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Siam Paragon G Floor, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=9149385928206409298", "notes": "Singaporean pork bone soup with communal dining style; good for groups who enjoy broth-based meals."}, {"name": "TANYU", "area": "Siam", "foodType": "Chinese", "rating": 4.8, "reviewCount": 247, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "G Floor, Siam Paragon, 991/1 Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=1793179099440570074", "notes": "Chinese cuisine with full table service and shareable dishes; suitable for groups."}, {"name": "Nara Thai Cuisine Siam", "area": "Siam", "foodType": "Thai", "rating": 4.7, "reviewCount": 2460, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Siam Paragon 3F, 88 Soi Sukhumvit 19, Bangkok", "sourceUrl": "https://maps.google.com/?cid=10962171384506493390", "notes": "Classic Thai with spacious layout inside Siam Paragon; excellent for large groups."}, {"name": "Mozza By Cocotte", "area": "Siam", "foodType": "Italian", "rating": 4.7, "reviewCount": 1476, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Siam Paragon G31, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15332943008039788478", "notes": "Casual Italian pizza and pasta; very popular walk-in spot, accommodates medium-size groups."}, {"name": "Pizzeria Da Michele Bangkok", "area": "Siam", "foodType": "Italian", "rating": 4.7, "reviewCount": 1015, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Siam Paragon Level 5, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=13711167254949414544", "notes": "Authentic Neapolitan pizza; casual seating good for medium-size group lunches or dinners."}, {"name": "Metro Square", "area": "Siam", "foodType": "Thai", "rating": 4.7, "reviewCount": 891, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "991 Rama I Rd, Pathum Wan, Bangkok", "sourceUrl": "https://maps.google.com/?cid=7882731456559702992", "notes": "Thai bistro inside Siam Paragon; comfortable seating, reliable group lunch and dinner option."}, {"name": "Smith & Co.", "area": "Siam", "foodType": "Western / Fusion", "rating": 4.7, "reviewCount": 388, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Siam Paragon, 911 Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15404785335976262757", "notes": "Western bar and grill with a relaxed atmosphere; good group setting with varied menu."}, {"name": "Peppery Thai Bistro", "area": "Siam", "foodType": "Thai", "rating": 4.5, "reviewCount": 963, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "G Floor, Siam Paragon Mall, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=831029584062820391", "notes": "Casual Thai bistro in Siam Paragon; easy walk-in, comfortable for medium-size groups."}, {"name": "The Grill Tokyo", "area": "Siam", "foodType": "Japanese", "rating": 4.4, "reviewCount": 239, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "G17-G18, 991 Siam Paragon, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=8139199735839496240", "notes": "Japanese teppanyaki grill; premium occasion dining, excellent for group celebrations."}, {"name": "Wisdom International Buffet", "area": "Siam", "foodType": "Buffet", "rating": 4.3, "reviewCount": 1245, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "Siam Paragon 4F, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6912393818894005637", "notes": "International buffet with wide variety; the most inclusive option for large diverse groups."}, {"name": "Suki Masa Siam", "area": "Siam", "foodType": "Japanese", "rating": 4.3, "reviewCount": 255, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "991 Siam Paragon, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=14841255223051017747", "notes": "Thai-Japanese sukiyaki with communal hot pot format; naturally group-friendly dining style."}, {"name": "LukKaiThong", "area": "Siam", "foodType": "Thai", "rating": 4.1, "reviewCount": 608, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 5, "address": "4F Siam Paragon, Rama I Rd, Bangkok", "sourceUrl": "https://maps.google.com/?cid=3733078877799631301", "notes": "Thai royal cuisine with traditional menu and table service; suitable for group meals."}, {"name": "Krua Jiang Mai", "area": "Thonglor", "foodType": "Thai", "rating": 4.8, "reviewCount": 2757, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "125/24 Thong Lo, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16432315053120158778", "notes": "Northern Thai comfort food institution; very popular and excellent for large group dining."}, {"name": "Kiani Korean Restaurant", "area": "Thonglor", "foodType": "Korean", "rating": 4.8, "reviewCount": 1266, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "90 Fifty Fifth Thonglor Building, Thong Lo, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6649161518838563927", "notes": "Authentic Korean restaurant with shareable dishes; good group dining atmosphere."}, {"name": "Japanese Kitchen Ant'z", "area": "Thonglor", "foodType": "Japanese", "rating": 4.8, "reviewCount": 933, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "416/4 Soi Sukhumvit 55, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16414853235190021024", "notes": "Japanese izakaya with sharing plates and drinks; fun and lively atmosphere for groups."}, {"name": "Tandoori Junction", "area": "Thonglor", "foodType": "Indian", "rating": 4.8, "reviewCount": 867, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "351/4 Sukhumvit 55, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=7882731456559702992", "notes": "Halal Indian with tandoor specialties; great for diverse groups seeking bold flavors."}, {"name": "Shoutaian", "area": "Thonglor", "foodType": "BBQ", "rating": 4.8, "reviewCount": 743, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "161/23 Soi 9-10 Thong Lo, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=10962171384506493390", "notes": "Premium yakiniku BBQ; grill-your-own format makes it outstanding for groups."}, {"name": "Fuego", "area": "Thonglor", "foodType": "Western / Fusion", "rating": 4.8, "reviewCount": 623, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "The Taste Thonglor, Thong Lo, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15332943008039788478", "notes": "Latin and Spanish inspired restaurant; vibrant atmosphere great for celebratory groups."}, {"name": "You&I Premium Suki Buffet", "area": "Thonglor", "foodType": "Japanese", "rating": 4.8, "reviewCount": 583, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "150 Marche Thonglor 2F, Thong Lo, Bangkok", "sourceUrl": "https://maps.google.com/?cid=13711167254949414544", "notes": "Premium suki buffet format; ideal for groups who enjoy shabu-style communal dining."}, {"name": "BABA Indian Restaurant", "area": "Thonglor", "foodType": "Indian", "rating": 4.8, "reviewCount": 339, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "Marche Thonglor, Thong Lo, Bangkok", "sourceUrl": "https://maps.google.com/?cid=8476849894048456505", "notes": "Indian restaurant inside Marche Thonglor; aromatic menu great for group exploration."}, {"name": "Era-izaan Kaya", "area": "Thonglor", "foodType": "Thai", "rating": 4.7, "reviewCount": 862, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 3, "address": "187 Soi Sukhumvit 63, Ekkamai, Bangkok", "sourceUrl": "https://maps.google.com/?cid=1793179099440570074", "notes": "Thai-Isaan izakaya with fun atmosphere; great for groups who enjoy bold Isaan flavors."}, {"name": "Starita Bangkok", "area": "Thonglor", "foodType": "Italian", "rating": 4.7, "reviewCount": 660, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "154 Thong Lo, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6649161518838563927", "notes": "Neapolitan pizza in casual setting; comfortable for medium-size group dinners."}, {"name": "SHAKARICH", "area": "Thonglor", "foodType": "Japanese", "rating": 4.7, "reviewCount": 533, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "6-7 No.416 Thong Lo, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16432315053120158778", "notes": "Japanese restaurant with quality food; suitable for medium-size group dining."}, {"name": "Baan Ice Thonglor", "area": "Thonglor", "foodType": "Thai", "rating": 4.6, "reviewCount": 1996, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "115 Thong Lo, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6866603430692210742", "notes": "Thai home-cooking icon in Thonglor; legendary spot, superb for group gatherings."}, {"name": "Din Tai Fung", "area": "Thonglor", "foodType": "Chinese", "rating": 4.6, "reviewCount": 1286, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "88/1 Eight Thonglor, Thong Lo, Bangkok", "sourceUrl": "https://maps.google.com/?cid=7882731456559702992", "notes": "Taiwanese dim sum chain; communal sharing format makes it excellent for groups."}, {"name": "Sit and Wonder", "area": "Thonglor", "foodType": "Thai", "rating": 4.5, "reviewCount": 1970, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "119 Ban Kluai Nuea Alley, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=10962171384506493390", "notes": "Thai restaurant with relaxed atmosphere; comfortable seating for groups of all sizes."}, {"name": "KhuaKling PakSod", "area": "Thonglor", "foodType": "Thai", "rating": 4.5, "reviewCount": 1508, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "98/1 Pai Di Ma Di Klang Alley, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15404785335976262757", "notes": "Southern Thai with spicy authentic menu; communal dining format perfect for groups."}, {"name": "Patara Fine Thai Cuisine", "area": "Thonglor", "foodType": "Thai", "rating": 4.5, "reviewCount": 656, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "375/19 Thong Lo, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=831029584062820391", "notes": "Thai fine dining with elegant presentation; great for groups seeking a premium Thai experience."}, {"name": "El Gaucho", "area": "Thonglor", "foodType": "BBQ", "rating": 4.5, "reviewCount": 637, "priceRange": "฿฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "88/1 Thong Lo, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=14841255223051017747", "notes": "Premium Argentinian steakhouse; carnivore heaven, excellent for group celebrations."}, {"name": "Kosirae", "area": "Thonglor", "foodType": "Korean", "rating": 4.4, "reviewCount": 2739, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "251/2 Room 1A-1C Thonglor Soi 13, Sukhumvit 55, Bangkok", "sourceUrl": "https://maps.google.com/?cid=3733078877799631301", "notes": "Korean BBQ with grill-your-own concept; quintessential group dining format."}, {"name": "Supanniga Eating Room", "area": "Thonglor", "foodType": "Thai", "rating": 4.4, "reviewCount": 1728, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "160/11 Thong Lo, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=17213417022055717828", "notes": "Classic Thai by Khun Yai with traditional recipes; wonderful atmosphere for group dinners."}, {"name": "SEE FAH", "area": "Thonglor", "foodType": "Thai", "rating": 4.4, "reviewCount": 512, "priceRange": "฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "2F 55 Thong Lo, Khlong Tan Nuea, Watthana, Bangkok", "sourceUrl": "https://maps.google.com/?cid=15783513763509030853", "notes": "Affordable Thai restaurant with casual setting; comfortable and spacious for group meals."}, {"name": "Gopchang House", "area": "Thonglor", "foodType": "Korean", "rating": 4.4, "reviewCount": 231, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "808/13 Thara Rom 2 Alley, Khlong Tan Nuea, Bangkok", "sourceUrl": "https://maps.google.com/?cid=16414853235190021024", "notes": "Korean BBQ specialty; adventurous group dining with an authentic Korean experience."}, {"name": "Arno's Thonglor", "area": "Thonglor", "foodType": "BBQ", "rating": 4.2, "reviewCount": 1070, "priceRange": "฿฿", "groupFriendly": "Yes", "travelConvenience": 4, "address": "Hotel Nikko Bangkok 3F, 27 Thong Lo, Bangkok", "sourceUrl": "https://maps.google.com/?cid=6649161518838563927", "notes": "Casual steakhouse with relaxed atmosphere; works well for group meaty occasions."}];
+
+const AREA_COLORS = {
+  'Asok':        { bg:'#FEF3E2', tx:'#9A5000', dot:'#F4A020' },
+  'Siam':        { bg:'#E6F4EC', tx:'#1A6636', dot:'#2A9A55' },
+  'Ari':         { bg:'#EAF0FB', tx:'#1A3A7A', dot:'#3860C4' },
+  'Phrom Phong': { bg:'#F3EAF8', tx:'#5C1A82', dot:'#9B4DC8' },
+  'Thonglor':    { bg:'#FDECEA', tx:'#8B2010', dot:'#D94020' },
+};
+const ac = a => AREA_COLORS[a] || { bg:'#F0EFEA', tx:'#555', dot:'#888' };
+const MEDALS = ['🥇','🥈','🥉'];
+const AREAS  = ['All','Asok','Siam','Ari','Thonglor','Phrom Phong'];
+
+let currentArea = '';
+
+function score(r) {
+  return Math.round(r.rating * 18 + Math.log(r.reviewCount + 1) * 4 + r.travelConvenience * 2);
+}
+
+function getRanked(area) {
+  const data = area ? ALL.filter(r => r.area === area) : ALL;
+  const withScore = data.map(r => ({...r, score: score(r)}));
+  withScore.sort((a,b) => b.score - a.score || b.rating - a.rating);
+  return withScore.map((r,i) => ({...r, rank: i+1}));
+}
+
+function chip(r, sm) {
+  const c = ac(r.area);
+  return `<span class="chip${sm?' sm':''}" style="background:${c.bg};color:${c.tx}"
+    onclick="setArea('${r.area}')">
+    <span class="dot" style="background:${c.dot}"></span>📍 ${r.area}
+  </span>`;
+}
+
+function buildTop3(top3, maxS) {
+  return top3.map((r,i) => {
+    const isFirst = i === 0;
+    const bw = Math.round((r.score/maxS)*100);
+    return `<div class="tcard${isFirst?' gold':''}">
+      ${isFirst ? '<div class="tbadge">⭐ Top Pick</div>' : ''}
+      <div class="tmedal">${MEDALS[i]}</div>
+      <div class="trank">#${r.rank} · ${r.foodType}</div>
+      <div class="tname">${r.name}</div>
+      ${chip(r)}
+      <div class="tmeta">
+        <span class="trating">★ ${r.rating}</span>
+        <span class="tprice">${r.priceRange||'—'}</span>
+        <span class="ttravel">🚆 ${r.travelConvenience}/5</span>
+      </div>
+      <div class="treviews">${r.reviewCount.toLocaleString()} reviews</div>
+      <div class="sgf ${r.groupFriendly==='Yes'?'sgf-yes':'sgf-no'}">
+        ${r.groupFriendly==='Yes'?'👥 Group Friendly':'👤 Small Group'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildList(top10, maxS) {
+  return top10.map(r => {
+    const isTop3 = r.rank <= 3;
+    const bw = Math.round((r.score/maxS)*100);
+    return `<div class="lrow${isTop3?' lrow-hi':''}">
+      <div class="lrank${isTop3?' lrank-hi':''}">
+        ${isTop3 ? MEDALS[r.rank-1] : r.rank}
+      </div>
+      <div class="linfo">
+        <div class="lname">🍽 ${r.name}</div>
+        <div class="lmeta">
+          ${chip(r, true)}
+          <span class="lft">${r.foodType}</span>
+          <span style="font-size:12px">${r.groupFriendly==='Yes'?'👥':'👤'}</span>
+        </div>
+      </div>
+      <div class="lscol">
+        <div class="lrating">★ ${r.rating}</div>
+        <div class="lreviews">${r.reviewCount.toLocaleString()} reviews</div>
+        <div class="lbbg"><div class="lbfill" style="width:${bw}%"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildInsight(top3, ranked) {
+  const total = ranked.length;
+  const avgRating = (ranked.reduce((s,r)=>s+r.rating,0)/total).toFixed(2);
+  const areaFreq = ranked.reduce((a,r)=>{a[r.area]=(a[r.area]||0)+1;return a;},{});
+  const areaAvg  = {};
+  Object.keys(areaFreq).forEach(area=>{
+    const ar=ranked.filter(r=>r.area===area);
+    areaAvg[area]=(ar.reduce((s,r)=>s+r.rating,0)/ar.length).toFixed(2);
+  });
+  const domArea = Object.entries(areaFreq).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+
+  const overallText = `Ranked from ${total} restaurants${currentArea?' in the '+currentArea+' area':' across 5 Bangkok dining areas'}.
+    Average rating: ★${avgRating}.
+    ${!currentArea ? domArea+' has the highest representation with '+areaFreq[domArea]+' restaurants.' : ''}
+    All data sourced from Clean_data.xlsx — no estimates or fabricated scores.`;
+
+  const pills = Object.entries(areaFreq).sort((a,b)=>b[1]-a[1]).map(([area,count])=>{
+    const c = ac(area);
+    return `<span class="apill" style="background:${c.bg};color:${c.tx}"
+      onclick="setArea('${area}')">
+      <span class="dot" style="background:${c.dot}"></span>
+      ${area} <strong>${count}</strong>
+      <small>avg ★${areaAvg[area]}</small>
+    </span>`;
+  }).join('');
+
+  const reasons = top3.map((r,i) => {
+    const aCount = areaFreq[r.area]||0;
+    const aAvg   = areaAvg[r.area]||0;
+    const diff   = (r.rating - parseFloat(avgRating)).toFixed(2);
+    const reasons = [
+      `${r.name} ranks #1 with a Google rating of ${r.rating} from ${r.reviewCount.toLocaleString()} reviews — ${parseFloat(diff)>0?diff+' above':'at'} the group average of ${avgRating}. Cuisine: ${r.foodType} · Price: ${r.priceRange} · Travel: ${r.travelConvenience}/5. ${r.notes||''}`,
+      `Ranked #2, ${r.name} (${r.foodType}) in ${r.area} earns ★${r.rating} from ${r.reviewCount.toLocaleString()} reviews. Price: ${r.priceRange} · Travel: ${r.travelConvenience}/5. ${r.groupFriendly==='Yes'?'Confirmed group-friendly.':''} ${r.notes||''}`,
+      `${r.name} holds #3 with ★${r.rating} and ${r.reviewCount.toLocaleString()} reviews in ${r.area} (area avg ★${aAvg}, ${aCount} restaurants). Food type: ${r.foodType}. ${r.notes||''}`
+    ];
+    const c = ac(r.area);
+    return `<div class="icard">
+      <div class="ihead">
+        <span class="imedal">${MEDALS[i]}</span>
+        <div style="flex:1;min-width:0">
+          <div class="iname">${r.name}</div>
+          <span class="chip sm" style="background:${c.bg};color:${c.tx}" onclick="setArea('${r.area}')">
+            <span class="dot" style="background:${c.dot}"></span>${r.area}
+          </span>
+        </div>
+        <div class="iscore">★${r.rating}</div>
+      </div>
+      <p class="ireason">${reasons[i]}</p>
+    </div>`;
+  }).join('');
+
+  return `<div class="ov-card">
+    <p class="ov-lbl">Analysis Summary</p>
+    <p class="ov-body">${overallText}</p>
+    <div class="apills">${pills}</div>
+  </div>${reasons}`;
+}
+
+function render(area) {
+  currentArea = area;
+  const ranked = getRanked(area);
+
+  if (ranked.length === 0) {
+    document.getElementById('app').innerHTML = '<div class="empty">No restaurants found for this area.</div>';
+    return;
+  }
+
+  const top3  = ranked.slice(0, 3);
+  const top10 = ranked.slice(0, 10);
+  const maxS  = ranked[0].score;
+  const total = ranked.length;
+  const avgR  = (ranked.reduce((s,r)=>s+r.rating,0)/total).toFixed(2);
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-rating').textContent = '★ ' + avgR;
+
+  // Filter bar
+  document.getElementById('filter-bar').innerHTML = AREAS.map(a => {
+    const isActive = a==='All' ? !area : area===a;
+    return `<button class="fbtn${isActive?' active':''}" onclick="setArea('${a==='All'?'':a}')">${a}</button>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="sec" style="margin-top:0">
+      <p class="sec-lbl">🏆 Highlights</p>
+      <h2 class="sec-ttl">Top 3 Recommended${area?' — '+area:''}</h2>
+      <div class="top3">${buildTop3(top3, maxS)}</div>
+    </div>
+
+    <div class="sec">
+      <p class="sec-lbl">📋 Full Ranking</p>
+      <h2 class="sec-ttl">Top 10 Restaurants</h2>
+      <div class="list-box">${buildList(top10, maxS)}</div>
+    </div>
+
+    <div class="sec">
+      <p class="sec-lbl">📊 AI Insight</p>
+      <h2 class="sec-ttl">Why These Restaurants?</h2>
+      ${buildInsight(top3, ranked)}
+    </div>
+
+    <div class="sec">
+      <p class="sec-lbl">📂 Data Source</p>
+      <div class="src-card">
+        <div class="src-icon">📊</div>
+        <div>
+          <div class="src-lbl">Clean_data.xlsx — Masterdata Sheet</div>
+          <div class="src-val">
+            <strong>92 restaurants</strong> · 5 areas (Asok, Siam, Ari, Thonglor, Phrom Phong)<br>
+            Scoring formula: rating×18 + ln(reviews+1)×4 + travel×2<br>
+            Data collected from Google Maps & Wongnai · June 2026
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function setArea(area) {
+  render(area);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Read ?area= from URL on load
+const params = new URLSearchParams(window.location.search);
+render(params.get('area') || '');
+</script>
+</body>
+</html>
